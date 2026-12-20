@@ -17,6 +17,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { LinearGradient } from 'react-native-linear-gradient';
 import { DS } from '../styles/global';
 import relativeTime from '../utils/relativeTime';
+import placeholderText from '../utils/placeholderText';
 import useSafetyActions from '../hooks/useSafetyActions';
 import useCommentsStore from '../stores/commentsStore';
 import Toaster from './Toaster';
@@ -36,14 +37,6 @@ const Avatar = ({ initials, size }) => (
 );
 
 const DELETED_READER_ID = '00000000-0000-0000-0000-000000000000';
-
-// What a placeholder says (report-block R7.4), aloud too (R12.3).
-const placeholderText = (comment) => {
-  if (comment.hidden) {
-    return 'You reported this comment';
-  }
-  return comment.deleted === 'moderator' ? 'Removed by ReadPanda' : 'Comment deleted';
-};
 
 // Saved comments get a ⋯ (R1.1, R7.1); not while sending, not after a
 // failure, and not on the Deleted reader's.

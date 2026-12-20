@@ -69,6 +69,9 @@ const Home = ({ navigation }) => {
   };
 
   const openRoom = (room) => navigation.navigate('RoomLobbyScreen', { room });
+  // New in your rooms › See all: the newest row's room, whose current book
+  // those rows come from (specs/room-comments R1.3).
+  const openRoomComments = (room) => navigation.navigate('RoomComments', { room });
 
   // "Start" on a room you haven't begun (16e): the room's book from p. 1,
   // with that room's comment layer.
@@ -197,7 +200,7 @@ const Home = ({ navigation }) => {
         section={sections.newInRooms}
         split={sizeClass === 'regular'}
         labelInside={sizeClass === 'wide'}
-        onSeeAll={openRoom}
+        onSeeAll={openRoomComments}
       />
     ) : null,
     upNext: (
