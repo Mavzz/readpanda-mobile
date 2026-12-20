@@ -12,6 +12,7 @@ import CreateBucketScreen from '../screens/CreateBucketScreen';
 import CreateRoomScreen from '../screens/CreateRoomScreen';
 import OpenRoomsScreen from '../screens/OpenRoomsScreen';
 import RoomLobbyScreen from '../screens/roomLobby/RoomLobbyScreen';
+import RoomCommentsScreen from '../screens/roomComments/RoomCommentsScreen';
 import BookDetailScreen from '../screens/BookDetailScreen';
 import CuratedBucketScreen from '../screens/CuratedBucketScreen';
 import PaywallScreen from '../screens/PaywallScreen';
@@ -93,6 +94,9 @@ const MainStackNavigator = () => {
       <Stack.Screen name="CreateBucketScreen" component={CreateBucketScreen} options={createFlow} />
       <Stack.Screen name="CreateRoomScreen" component={CreateRoomScreen} options={shortTask} />
       <Stack.Screen name="RoomLobbyScreen" component={RoomLobbyScreen} />
+      {/* A room's comments, from its Recent card or Home's New in your rooms
+          (specs/room-comments). Beside the room page, over the tab bar. */}
+      <Stack.Screen name="RoomComments" component={RoomCommentsScreen} />
       {/* Rooms › Open rooms › See all. Here beside the room page, since the
           Rooms tab has no stack of its own. */}
       <Stack.Screen name="OpenRooms" component={OpenRoomsScreen} />

@@ -3,23 +3,22 @@ import { View, Text, StyleSheet, Pressable } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { DS } from '../../styles/global';
 import useCommentsStore from '../../stores/commentsStore';
-import CommentThreadSheet from '../../components/CommentThreadSheet';
+import RoomThreadSheet from '../../components/RoomThreadSheet';
+import SectionHeader from '../home/SectionHeader';
 import relativeTime from '../../utils/relativeTime';
 import previewComment from '../../utils/commentPreview';
 
 // "Recent · unlocked for you" (2c / 14i): the newest comments up to the
 // reader's position, and everything beyond it as a count only — the server
-// never sends text for those. A tap opens the thread. `book` is from
-// useActiveRoomBook; the caller loads the comments.
-const RecentComments = ({ book, limit = 3 }) => {
+// never sends text for those. A tap opens the thread, and "See all" the
+// whole list (specs/room-comments R1.1). `book` is from useActiveRoomBook;
+// the caller loads the comments.
+const RecentComments = ({ book, limit = 3, onSeeAll }) => {
   // Subscribing to byBook, not only to the actions: action identities are
   // stable, so reading them alone would leave this section frozen when the
   // comments actually arrive.
   const commentsByBook = useCommentsStore((s) => s.byBook);
-  const toggleLike = useCommentsStore((s) => s.toggleLike);
   const markThreadRead = useCommentsStore((s) => s.markThreadRead);
-  const retryComment = useCommentsStore((s) => s.retryComment);
-  const addComment = useCommentsStore((s) => s.addComment);
 
   const [openThreadKey, setOpenThreadKey] = useState(null);
 
@@ -39,7 +38,14 @@ const RecentComments = ({ book, limit = 3 }) => {
 
   return (
     <View style={styles.card}>
-      <Text style={styles.eyebrow}>Recent · unlocked for you</Text>
+      {/* Only with a comment to read: a lone lock row has nothing to list (R1.4). */}
+      <SectionHeader
+        title="Recent · unlocked for you"
+        eyebrow
+        link={recent.length > 0 && onSeeAll ? 'See all' : null}
+        onLink={onSeeAll}
+        style={styles.header}
+      />
 
       {recent.map((thread) => {
         const root = previewComment(thread);
@@ -78,27 +84,11 @@ const RecentComments = ({ book, limit = 3 }) => {
         </View>
       ) : null}
 
-      <CommentThreadSheet
-        visible={!!openThread}
+      <RoomThreadSheet
         thread={openThread}
         bookId={book.id}
         roomId={book.roomId}
         roomName={book.roomName}
-        submitting={false}
-        onSubmit={({ body, parentId }) =>
-          addComment({
-            roomId: book.roomId,
-            bookId: book.id,
-            page: openThread?.page,
-            anchorText: openThread?.anchorText,
-            anchorBounds: openThread?.anchorBounds,
-            parentId,
-            body,
-            fileHash: openThread?.fileHash,
-          }).catch(() => {})
-        }
-        onLike={(c) => toggleLike(book.id, c.id)}
-        onRetry={(c) => retryComment(book.id, c.clientId)}
         onClose={() => setOpenThreadKey(null)}
       />
     </View>
@@ -112,9 +102,8 @@ const styles = StyleSheet.create({
     borderRadius: DS.radius.md,
     backgroundColor: DS.colors.surfaceContainer,
   },
-  eyebrow: {
-    ...DS.type.eyebrow,
-    color: DS.colors.onSurfaceVariant,
+  header: {
+    marginBottom: 0,
   },
   row: {
     flexDirection: 'row',

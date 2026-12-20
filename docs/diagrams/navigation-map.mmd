@@ -37,6 +37,7 @@ flowchart TD
         CreateBucketScreen["CreateBucketScreen (modal)"]
         CreateRoomScreen["CreateRoomScreen (modal)"]
         RoomLobbyScreen
+        RoomComments["RoomComments (See all)"]
         BookDetail["BookDetail (8c)"]
         CuratedBucket["CuratedBucket (9b)"]
     end
@@ -52,6 +53,7 @@ flowchart TD
     HomeMain -.->|first-run curated card| CuratedBucket
     HomeMain -.->|hero| ManuscriptScreen
     HomeMain -.->|room card / nudge| RoomLobbyScreen
+    HomeMain -.->|New in your rooms See all| RoomComments
     HomeMain -.->|first run| CreateRoomScreen
     HomeMain -.->|join by code| Rooms
 
@@ -95,6 +97,7 @@ flowchart TD
 
     Rooms -.->|New| CreateRoomScreen
     Rooms -.->|open / join| RoomLobbyScreen
+    RoomLobbyScreen -.->|Recent See all| RoomComments
     CreateRoomScreen -.->|replace| RoomLobbyScreen
     RoomLobbyScreen -.->|start reading| ManuscriptScreen
     Profile -.-> InterestM

@@ -72,6 +72,7 @@ const RoomLobbyScreen = ({ navigation, route }) => {
     // Named rows to tap, for Report and Block (report-block R2.1, R5.6); the
     // dots above don't say who's who.
     const memberList = <View><MemberList members={members} roomId={room?.id} /></View>;
+    const seeAllComments = () => navigation.navigate('RoomComments', { room });
     let body;
     if (sizeClass === 'wide') {
       // 14i: your place and the room on the left, comments on the right.
@@ -79,7 +80,7 @@ const RoomLobbyScreen = ({ navigation, route }) => {
         <SplitLayout
           ratio={[3, 2]}
           left={<View style={styles.stack}>{place}{everyone}{dangerZone}</View>}
-          right={<View style={styles.stack}><RecentComments book={roomBook} limit={6} />{memberList}{invite}</View>}
+          right={<View style={styles.stack}><RecentComments book={roomBook} limit={6} onSeeAll={seeAllComments} />{memberList}{invite}</View>}
         />
       );
     } else {
@@ -88,7 +89,7 @@ const RoomLobbyScreen = ({ navigation, route }) => {
         <View style={styles.stack}>
           {place}
           {everyone}
-          <RecentComments book={roomBook} />
+          <RecentComments book={roomBook} onSeeAll={seeAllComments} />
           {memberList}
           {invite}
           {dangerZone}
