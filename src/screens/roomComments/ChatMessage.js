@@ -8,20 +8,33 @@ const AVATAR = 32;
 const GAP = DS.space.listGap;
 
 // The time, or why there isn't one yet (specs/room-comments R2.9).
-const Stamp = ({ comment }) => {
+const stampText = (comment) => {
   if (comment.failed) {
-    return <Text style={[styles.stamp, styles.failed]}>Couldn't send</Text>;
+    return 'Couldn\'t send';
   }
-  return <Text style={styles.stamp}>{comment.pending ? 'Sending…' : clockTime(comment.createdAt)}</Text>;
+  return comment.pending ? 'Sending…' : clockTime(comment.createdAt);
 };
+
+const Stamp = ({ comment }) => (
+  <Text style={[styles.stamp, comment.failed && styles.failed]}>{stampText(comment)}</Text>
+);
 
 const Unread = ({ comment }) => (comment.read ? null : <View style={styles.unreadDot} />);
 
-const contextLabel = (comment, parent) => {
-  if (!parent) {
-    return '';
+// The whole message is one element to VoiceOver, so anything left out of its
+// label is never spoken (R2.11).
+const spokenLabel = (comment, parent, quote) => {
+  const parts = [comment.username, `page ${comment.page + 1}`];
+  if (parent) {
+    parts.push(isPlaceholder(parent) ? `replying to: ${placeholderText(parent)}` : `replying to ${parent.username}`);
+  } else if (quote) {
+    parts.push(quote);
   }
-  return isPlaceholder(parent) ? `, replying to: ${placeholderText(parent)}` : `, replying to ${parent.username}`;
+  parts.push(stampText(comment));
+  if (!comment.read) {
+    parts.push('unread');
+  }
+  return `${parts.join(', ')}: ${comment.body}`;
 };
 
 // One message in the Newest stream (board C): no bubble and nothing to type
@@ -42,9 +55,7 @@ const ChatMessage = ({ comment, parent, thread, grouped, onPress }) => {
       onPress={onPress}
       style={({ pressed }) => [styles.message, pressed && styles.messagePressed]}
       accessibilityRole="button"
-      accessibilityLabel={
-        `${comment.username}, page ${page}${contextLabel(comment, parent)}${comment.read ? '' : ', unread'}: ${comment.body}`
-      }
+      accessibilityLabel={spokenLabel(comment, parent, quote)}
       accessibilityHint="Opens its thread"
     >
       {({ pressed }) => (
