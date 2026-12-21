@@ -25,6 +25,26 @@ const Message = ({ comment }) => (
   </View>
 );
 
+const spokenMessage = (comment) =>
+  `${comment.username}, ${relativeTime(comment.createdAt)}: ${comment.body}`;
+
+// The whole card is one element to VoiceOver, so anything left out of its
+// label is never spoken (R9.5).
+const spokenLabel = ({ thread, first, latest, between }) => {
+  const parts = [`Page ${thread.page + 1}, ${quoteOf(thread) || 'whole page'}`];
+  if (thread.unreadCount > 0) {
+    parts.push(`${thread.unreadCount} unread`);
+  }
+  parts.push(spokenMessage(first));
+  if (between > 0) {
+    parts.push(`${between} more in between`);
+  }
+  if (latest) {
+    parts.push(`Latest, ${spokenMessage(latest)}`);
+  }
+  return parts.join('. ');
+};
+
 // A passage and the talk about it, first and latest (board B, specs/
 // room-comments R9). The whole card opens the thread.
 const PassageCard = ({ thread, first, latest, between, betweenUnread, onPress }) => {
@@ -36,11 +56,7 @@ const PassageCard = ({ thread, first, latest, between, betweenUnread, onPress })
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       accessibilityRole="button"
-      accessibilityLabel={
-        `Page ${page}, ${quote || 'whole page'}. ${first.username}: ${first.body}`
-        + (latest ? ` Latest, ${latest.username}: ${latest.body}` : '')
-        + (thread.unreadCount > 0 ? ` ${thread.unreadCount} unread` : '')
-      }
+      accessibilityLabel={spokenLabel({ thread, first, latest, between })}
       accessibilityHint="Opens its thread"
     >
       <View style={styles.passage}>
