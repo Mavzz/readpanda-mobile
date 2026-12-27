@@ -57,6 +57,8 @@ Tasks 9–12 replace the first build's list with the layouts picked on
 - [x] 12. Put the lobby's row back in `RecentComments`, and drop `CommentPreviewRow` (R1.1)
   - Only the lobby uses it now, so there's nothing left to share
 - [x] 13. Lint and the full Jest suite
+- [x] 14. Speak the times, sending and failed states, and "N more in between" in VoiceOver (R2.11, R9.5)
+  - Found after the screen was merged (#79): the labels left them out
 
 ## Acceptance
 <!-- Checked one requirement at a time once every task is done, before the
@@ -76,10 +78,12 @@ A partial or waived one stays unticked with the reason. -->
 - [x] R2.8 "N new" marker — Jest; device
 - [x] R2.9 Sending… and Couldn't send — Sending… on device with the API stopped; Couldn't send by Jest only
 - [x] R2.10 Hint where the message box would be — Jest; device
+- [ ] R2.11 VoiceOver speaks the whole message — waived: Jest only, not heard on a device (user chose to ship without the iPad check)
 - [x] R9.1 A card per passage — Jest; device
 - [x] R9.2 First and latest message — Jest; device
 - [x] R9.3 N more in between · N new — Jest; device ("· N new" by Jest only)
 - [x] R9.4 New marks — Jest; device
+- [ ] R9.5 VoiceOver speaks the whole card — waived: Jest only, not heard on a device (user chose to ship without the iPad check)
 - [x] R3.1 Opens on Newest, at the newest message — Jest; device
 - [x] R3.2 By page order — Jest; device
 - [x] R3.3 Each view starts from its beginning — device; code: the list is keyed by sort

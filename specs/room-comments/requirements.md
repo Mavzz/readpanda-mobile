@@ -152,6 +152,9 @@ so that I can catch up on what's been said since I last looked.
 10. WHEN the stream has messages THE screen SHALL show, where a chat has its
     message box, "Tap a comment to open its thread. To start one, long-press
     a passage in the reader."
+11. WHEN VoiceOver reads a message THE app SHALL speak its writer, page,
+    passage or whom it answers, its time (or "Sending…" or "Couldn't send"),
+    whether it's unread, and its text.
 
 ### R9. By page: passage threads
 **User story:** As a reader, I want the comments gathered by passage so that
@@ -167,6 +170,9 @@ I can follow the talk as I follow the book.
 3. WHEN there are messages between those two THE card SHALL show "N more in
    between", and "· N new" after it when some of them are unread.
 4. WHEN a shown message is unread THE card SHALL mark it "New".
+5. WHEN VoiceOver reads a card THE app SHALL speak its page and passage, how
+   many are unread, both messages with their writer and time, and how many
+   are in between.
 
 ### R3. Order
 **User story:** As a reader, I want to read the conversation either as it
