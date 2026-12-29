@@ -6,8 +6,8 @@
 - Same place (R1.2): iPhone's passage looked up on Android, and Android's on
   iPhone, must each cover exactly the words that were picked.
 
-clean() and loose() are the rules PassageText.kt will follow. clean() changes
-nothing yet: task 2 adds rules for the differences this report shows.
+clean() and loose() are the rules PassageText.kt will follow. What clean()
+can't fix, and the server rule that does, is in specs/android-reader/spike.md.
 """
 import difflib
 import hashlib
@@ -22,7 +22,9 @@ IGNORED = set("-\u00ad\u2010\u2011\ufffe")
 
 def clean(text):
     """Android's text as it will be saved."""
-    return text.strip()[:MAX_ANCHOR]
+    # PDFium hides a line-end hyphen in U+FFFE and drops the line break; PDFKit
+    # keeps both. Its line breaks are a bare newline.
+    return text.replace("\ufffe", "-\n").replace("\r\n", "\n").strip()[:MAX_ANCHOR]
 
 
 def loose(text):
@@ -46,6 +48,14 @@ def anchor_key(page, text):
     normal = folded(text)
     if not normal:
         return f"page:{page}"
+    return hashlib.sha256(f"{page}:{normal}".encode()).hexdigest()[:32]
+
+
+def proposed_key(page, text):
+    """The server rule proposed in spike.md: spaces and hyphens don't count."""
+    normal = "".join(c for c in text.lower() if not c.isspace() and c not in IGNORED)
+    if not normal:
+        return anchor_key(page, text)
     return hashlib.sha256(f"{page}:{normal}".encode()).hexdigest()[:32]
 
 
@@ -142,7 +152,7 @@ def main():
 
     total, kinds, keys, routes, found_diffs = 0, Counter(), Counter(), Counter(), Counter()
     problems = {"thread": [], "Android place": [], "iPhone place": [], "selection": []}
-    known = []
+    known, still_split = [], []
     for a_book, i_book in zip(android["books"], iphone["books"]):
         for a, i in zip(a_book["passages"], i_book["passages"]):
             total += 1
@@ -164,6 +174,9 @@ def main():
                 found_diffs.update(differences(text, i["text"]))
                 problems["thread"].append(f"{where}\n      Android: {readable(text)}\n      iPhone:  {readable(i['text'])}")
 
+            if proposed_key(a["page"], text) != proposed_key(a["page"], i["text"]):
+                still_split.append(f"{where}\n      Android: {readable(text)}\n      iPhone:  {readable(i['text'])}")
+
             how, place = on_android(i["text"], saved, page)
             routes[f"Android, by {how}"] += 1
             if place != wanted:
@@ -184,6 +197,7 @@ def main():
     print(f"\n{total} passages from {len(android['books'])} books")
     print(f"  Same words selected by both: {score('selection')}")
     print(f"  Same thread (R1.3):          {score('thread')}")
+    print(f"  Same thread, proposed rule:  {total - len(still_split)}/{total}")
     print(f"  iPhone's place on Android:   {score('Android place')}")
     print(f"  Android's place on iPhone:   {score('iPhone place')}")
     print("\nHow marks were placed")
@@ -201,6 +215,10 @@ def main():
             print(f"\nProblems: {name} ({len(lines)})")
             for line in lines:
                 print(f"  - {line}")
+    if still_split:
+        print(f"\nStill two threads under the proposed rule ({len(still_split)})")
+        for line in still_split:
+            print(f"  - {line}")
     if known:
         print(f"\niPhone also misplaces its own copy of these, so not counted ({len(known)})")
         for line in known:

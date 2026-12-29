@@ -29,8 +29,8 @@ Android with a real iPhone comment.
   soft hyphens, expanding ligatures and ignoring case. It keeps a map back to
   character positions. This only decides where to draw, so it can be forgiving.
 
-If `clean()` can't match every passage, `anchorKey()` gets the looser rule, and a
-script recalculates stored keys from `page` and `anchor_text` (R1.5). Threads
+The spike showed `clean()` isn't enough (`spike.md`), so `anchorKey()` gets a
+looser rule, ignoring spaces and hyphens, and a script recalculates stored keys from `page` and `anchor_text` (R1.5). Threads
 that then share a key merge, which is intended. The new rule must not merge
 different passages, so the script lists every merge before writing anything.
 
@@ -83,7 +83,7 @@ placements from the page's content stream, as `PageImageScanner.swift` does.
 | `src/components/reader/ReaderHeader.js`, `ReaderScrubber.js`, `ReaderStatus.js` | new: used by Android only |
 | `src/screens/ManuscriptScreen.js` | modified: the "only supported on iOS" branch goes; passes `bookId` and `roomId` |
 | `src/styles/global.js` | modified: tokens for the comment fill, dots and highlight colours, now only in Swift |
-| `packages/api-go` (`readpanda` repo): `comments.go`, `helpers_test.go`, a migration | only if R1.5 applies |
+| `packages/api-go` (`readpanda` repo): `comments.go`, `helpers_test.go`, a migration | modified: the matching rule in `spike.md` (R1.5) |
 
 ## Data and state
 - No new stores or endpoints. `ManuscriptScreen` keeps the comments, highlights,

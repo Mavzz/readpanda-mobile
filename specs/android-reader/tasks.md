@@ -11,10 +11,11 @@ done and `yarn lint:check` and `yarn jest` pass (and, from task 4,
 - [x] 1. Desktop comparison scripts (R1.1)
   - `scripts/anchor-parity/`: PDFKit dump, PDFium dump, compare
   - picks passages by word position, so both engines are asked for the same words
-- [ ] 2. Run it on 5 books and work out the cleanup rules (R1.1, R1.2, R1.3) — Mac
+- [x] 2. Run it on 5 books and work out the cleanup rules (R1.1, R1.2, R1.3) — Mac
   - you run the PDFKit script; I analyse the output
   - results and the server decision go in `spike.md` (R1.4, R1.7)
-- [ ] 3. Only if keys still differ: the server's matching rule (R1.5)
+- [ ] 3. The server's matching rule (R1.5)
+  - needed: see `spike.md`, which has the rule
   - `readpanda` repo: `anchorKey()`, tests, a migration that lists merges first
   - run against a copy of the database before the real one
 - [ ] 4. Get the Android app building and starting (R9.1) — device
@@ -106,3 +107,4 @@ A partial or waived one stays unticked with the reason. -->
 ## Notes
 <!-- One line per change from design.md: "Task 3: used X instead of Y because …" -->
 - Task 1: added `run.sh`, which runs all three scripts in order. PDFium picks the passages and PDFKit selects between the same two points on the page, since the engines may not agree on what a word is. The PDFKit dump also saves each page's text and word positions, so the cleanup rules can be worked out from one Mac run. The Swift script hasn't been compiled or run yet; that happens in task 2.
+- Task 2: the server does need to change. PDFKit adds line breaks inside words and before closing quotes where the font is tightly spaced, which Android can't predict from the text. With `clean()` and the new server rule 239 of 240 passages share a key; the last is a letter PDFium drops (`spike.md`, Open).
