@@ -8,7 +8,7 @@ done and `yarn lint:check` and `yarn jest` pass (and, from task 4,
 
 **Part 1: the spike**
 
-- [ ] 1. Desktop comparison scripts (R1.1)
+- [x] 1. Desktop comparison scripts (R1.1)
   - `scripts/anchor-parity/`: PDFKit dump, PDFium dump, compare
   - picks passages by word position, so both engines are asked for the same words
 - [ ] 2. Run it on 5 books and work out the cleanup rules (R1.1, R1.2, R1.3) — Mac
@@ -105,3 +105,4 @@ A partial or waived one stays unticked with the reason. -->
 
 ## Notes
 <!-- One line per change from design.md: "Task 3: used X instead of Y because …" -->
+- Task 1: added `run.sh`, which runs all three scripts in order. PDFium picks the passages and PDFKit selects between the same two points on the page, since the engines may not agree on what a word is. The PDFKit dump also saves each page's text and word positions, so the cleanup rules can be worked out from one Mac run. The Swift script hasn't been compiled or run yet; that happens in task 2.

@@ -1,6 +1,6 @@
 # Android reader: Requirements
 
-Status: Draft <!-- Draft → Approved -->
+Status: Approved <!-- Draft → Approved -->
 Design handoff: none (matches the iOS reader; the comment layer is docs/COMMENTS_6a_6b.md)
 
 ## Goal
