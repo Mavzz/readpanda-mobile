@@ -83,7 +83,7 @@ placements from the page's content stream, as `PageImageScanner.swift` does.
 | `src/components/reader/ReaderHeader.js`, `ReaderScrubber.js`, `ReaderStatus.js` | new: used by Android only |
 | `src/screens/ManuscriptScreen.js` | modified: the "only supported on iOS" branch goes; passes `bookId` and `roomId` |
 | `src/styles/global.js` | modified: tokens for the comment fill, dots and highlight colours, now only in Swift |
-| `packages/api-go` (`readpanda` repo): `comments.go`, `helpers_test.go`, a migration | modified: the matching rule in `spike.md` (R1.5) |
+| `packages/api-go` (`readpanda` repo): `internal/anchor`, `cmd/rekey-comments`, `comments.go` | modified: the matching rule in `spike.md` (R1.5) |
 
 ## Data and state
 - No new stores or endpoints. `ManuscriptScreen` keeps the comments, highlights,
