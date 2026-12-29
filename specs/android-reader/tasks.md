@@ -1,0 +1,107 @@
+# Android reader: Tasks
+
+Each task should be small enough to review in one diff. Tick a task when it's
+done and `yarn lint:check` and `yarn jest` pass (and, from task 4,
+`./gradlew :app:testDebugUnitTest`).
+
+"Mac" and "device" mark the parts that need your machine.
+
+**Part 1: the spike**
+
+- [ ] 1. Desktop comparison scripts (R1.1)
+  - `scripts/anchor-parity/`: PDFKit dump, PDFium dump, compare
+  - picks passages by word position, so both engines are asked for the same words
+- [ ] 2. Run it on 5 books and work out the cleanup rules (R1.1, R1.2, R1.3) — Mac
+  - you run the PDFKit script; I analyse the output
+  - results and the server decision go in `spike.md` (R1.4, R1.7)
+- [ ] 3. Only if keys still differ: the server's matching rule (R1.5)
+  - `readpanda` repo: `anchorKey()`, tests, a migration that lists merges first
+  - run against a copy of the database before the real one
+- [ ] 4. Get the Android app building and starting (R9.1) — device
+  - needs `android/app/google-services.json` from the Firebase console
+  - remove `react-native-pdf`; add PDFium; register a bare `RNPdfViewer`; email
+    sign-in reaches Home
+- [ ] 5. `PassageText.kt` and `Anchors.kt` with unit tests from task 2's passages (R1.2, R1.3, R4.5, R5.1, R5.2)
+  - also check that picture positions can be read (R8.2) and note the method
+- [ ] 6. Prove it on Android (R1.6, R1.7) — iPhone and Android device
+  - a rough page view: draws one page and its marks, long-press sends a comment
+  - iPhone → Android and Android → iPhone, on the hardest passages from task 2
+  - **stop here and review `spike.md` together before Part 2**
+
+**Part 2: the reader**
+
+- [ ] 7. Open and keep books: `ManuscriptCache.kt`, `PdfDocumentHost.kt` (R7.1, R7.2, R2.7)
+- [ ] 8. Scroll mode: rendering, memory, resume, page reports (R2.1, R2.2, R2.4, R2.8)
+- [ ] 9. Page mode, pinch zoom and rotation (R2.3, R2.5, R2.6)
+- [ ] 10. `PdfViewer.ios.js` / `.android.js`, header, status messages, offline retry (R3.1, R7.3, R7.4, R7.5, R9.2, R9.4)
+  - `ManuscriptScreen` loses its iOS-only branch
+- [ ] 11. Scrubber (R3.4, R3.5)
+- [ ] 12. Marks and margin dots (R5.1, R5.2, R5.3, R5.4, R5.7, R5.8)
+  - new `DS` tokens for the colours
+- [ ] 13. Selection, handles and menu; create highlights (R4.1, R4.2, R4.4, R4.5, R4.6)
+- [ ] 14. Comment sheet: open, new passage, whole page, room picker (R3.2, R3.3, R4.3, R5.5, R6.1, R6.2, R6.3, R6.4, R6.5)
+- [ ] 15. Highlight menu and system Back (R3.6, R5.6)
+- [ ] 16. Sepia and Night, with pictures kept (R8.1, R8.2, R8.3, R8.4)
+- [ ] 17. TalkBack (R9.3)
+- [ ] 18. Device pass: Android 7 emulator, current Android, 16 KB emulator, a real phone; iPhone regression (R2.8, R9.1, R9.2, R9.4) — device
+
+## Acceptance
+<!-- Checked one requirement at a time once every task is done, before the
+commit. One line per criterion: "- [x] R1.1 <short> — how it was checked".
+A partial or waived one stays unticked with the reason. -->
+- [ ] R1.1 200 passages, 5 books compared
+- [ ] R1.2 Found on the same words
+- [ ] R1.3 Same words, same key
+- [ ] R1.4 Backend unchanged if cleanup is enough
+- [ ] R1.5 Server rule and migration, if needed
+- [ ] R1.6 iPhone and Android share a thread
+- [ ] R1.7 Spike written up before Part 2
+- [ ] R2.1 Opens at the saved page
+- [ ] R2.2 Scroll mode
+- [ ] R2.3 Page mode
+- [ ] R2.4 Page reported once
+- [ ] R2.5 Pinch zoom
+- [ ] R2.6 Rotation keeps the page
+- [ ] R2.7 Chapter starts
+- [ ] R2.8 500 pages without running out of memory
+- [ ] R3.1 Header
+- [ ] R3.2 Comment button
+- [ ] R3.3 Hold for room picker
+- [ ] R3.4 Scrubber
+- [ ] R3.5 Waiting behind you
+- [ ] R3.6 System Back order
+- [ ] R4.1 Long press and handles
+- [ ] R4.2 Selection menu
+- [ ] R4.3 Comment quotes the passage
+- [ ] R4.4 Highlight saved, solo too
+- [ ] R4.5 Same payload as iOS
+- [ ] R4.6 Scanned page
+- [ ] R5.1 Marks on the right words
+- [ ] R5.2 Falls back to position
+- [ ] R5.3 Other edition not drawn
+- [ ] R5.4 Margin dots
+- [ ] R5.5 Tap opens thread
+- [ ] R5.6 Highlight menu
+- [ ] R5.7 Marks stay put, never in the PDF
+- [ ] R5.8 Solo book shows no comment controls
+- [ ] R6.1 Passage visible above sheet
+- [ ] R6.2 Marked read
+- [ ] R6.3 Every sheet action
+- [ ] R6.4 Keyboard
+- [ ] R6.5 Offline pill clear of text box
+- [ ] R7.1 Copy kept, 500 MB cap
+- [ ] R7.2 Kept copy used
+- [ ] R7.3 Offline message
+- [ ] R7.4 Retries on reconnect
+- [ ] R7.5 Failure with Retry
+- [ ] R8.1 Three themes from first frame
+- [ ] R8.2 Pictures keep colours
+- [ ] R8.3 Unknown picture position
+- [ ] R8.4 Night contrast
+- [ ] R9.1 Android 7+ and 16 KB pages
+- [ ] R9.2 Clear of system bars
+- [ ] R9.3 TalkBack
+- [ ] R9.4 iOS unchanged
+
+## Notes
+<!-- One line per change from design.md: "Task 3: used X instead of Y because …" -->
