@@ -64,5 +64,9 @@ It takes two readers each commenting on just those words, on the same page. That
 rare, and the worst outcome is two short comments in one thread.
 
 ## Open
-- The Android library bundles its own build of PDFium. Task 5 checks it against
-  these same passages.
+- The Android library bundles its own, older build of PDFium. On an Android 7
+  emulator it read all 31 compared pages of The Dunwich Horror, and its 48
+  passages, exactly as above. The other four books haven't been run through it.
+- Passages over about 1000 characters may still split. Each side cuts the text
+  there, and iPhone's extra line breaks make it cut sooner. The longest compared
+  was 40 words.

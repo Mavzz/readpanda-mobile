@@ -41,9 +41,9 @@ every scroll tick; the Kotlin view reports only when the page really changes. It
 means `DS` tokens and `CommentThreadSheet` (already used on Home and in rooms)
 are used as they are, instead of porting about 1,300 lines of Swift.
 
-**PDFium** comes from `io.legere:pdfiumandroid` 1.0.35 (Apache 2.0, API 24+, built
+**PDFium** comes from `io.legere:pdfiumandroid` 1.0.32 (Apache 2.0, built
 for 16 KB pages). It gives rendering, characters, character boxes, crop box and
-outline. It has no screen of its own, so scrolling, zoom and selection are ours.
+outline. Later versions don't load on Android 7. It has no screen of its own, so scrolling, zoom and selection are ours.
 `react-native-pdf` is removed: nothing imports it, and it pulls in version 1.0.24
 of the same library.
 
@@ -54,16 +54,22 @@ the bitmap is painted: a colour filter for Sepia (multiply) and Night (invert),
 with pictures painted unfiltered. Marks go on top, multiplied in Paper and Sepia,
 laid over at 0.8 strength in Night, as `ThemedPdfPage.swift` does.
 
-**Picture positions** aren't in the library's Kotlin API. PDFium itself has them
-(`FPDFPage_GetObject`, `FPDFPageObj_GetBounds`), so a small C++ file calls it
-against the bundled `libpdfium.so`. Whether we can reach the page handle cleanly
-is unproven; it's checked in task 5. If not, the fallback is reading image
-placements from the page's content stream, as `PageImageScanner.swift` does.
+**What the library leaves out** comes from a small C++ file, `reader_pdfium.cpp`,
+which looks PDFium's own functions up in the bundled `libpdfium.so` and is given
+the library's page pointers (`pagePtr`). Tried out in task 5:
+- *Line boxes.* The library only gives each letter's outline, up to 4 points short
+  of the line. `FPDFText_GetLooseCharBox` gives the full height, as iPhone does.
+- *Picture positions.* `FPDFPage_GetObject`, and `FPDFPageObj_GetBounds` for each
+  picture. One inside a form also goes through the matrix of each form round it.
+
+`getPageCropBox()` is all -1 when a PDF doesn't set one, as ours don't.
+`getPageBoundingBox()` is right either way, but with top and bottom swapped.
 
 ## Files
 | File | Change |
 |------|--------|
-| `scripts/anchor-parity/pdfkit_dump.swift`, `pdfium_dump.py`, `compare.py` | new: the desktop comparison. Books and results stay out of git |
+| `scripts/anchor-parity/pdfkit_dump.swift`, `pdfium_dump.py`, `compare.py` | new: the desktop comparison. Books and full results stay out of git |
+| `scripts/anchor-parity/fixture.py`, `android/app/src/test/resources/passages.json` | new: the compared passages with a few words around each, for the unit tests |
 | `specs/android-reader/spike.md` | new: results and the decision on the server |
 | `android/app/src/main/java/com/readpanda/app/reader/PdfDocumentHost.kt` | new: opens the file, owns the PDFium thread, renders, chapters |
 | `…/reader/PassageText.kt` | new: `clean()` and `find()`; no Android classes, so it has plain unit tests |
@@ -72,7 +78,7 @@ placements from the page's content stream, as `PageImageScanner.swift` does.
 | `…/reader/ReaderPageView.kt` | new: scroll and page modes, zoom, themes, marks, dots, touch |
 | `…/reader/ReaderSelection.kt` | new: long press, handles, floating menu |
 | `…/reader/ReaderViewManager.kt`, `ReaderPackage.kt` | new: registers `RNPdfViewer` |
-| `android/app/src/main/cpp/reader_images.cpp`, `CMakeLists.txt` | new: picture positions |
+| `android/app/src/main/cpp/reader_pdfium.cpp`, `CMakeLists.txt` | new: line boxes and picture positions |
 | `android/app/src/test/…` | new: unit tests for text, anchors and cache pruning |
 | `android/app/src/main/java/…/MainApplication.kt`, `MainActivity.kt` | modified: register the package; what react-native-screens needs at start |
 | `android/app/build.gradle` | modified: PDFium, native build, JUnit |

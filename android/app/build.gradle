@@ -121,9 +121,13 @@ dependencies {
     implementation 'com.google.android.gms:play-services-auth:21.3.0' // Use the latest version
     implementation 'com.google.android.gms:play-services-auth-api-phone:18.2.0' // Use the latest version
 
-    // Draws books and reads their text. Stays on 1.0 for now: 2.0 needs a newer
-    // Kotlin than React Native 0.84 uses.
-    implementation 'io.legere:pdfiumandroid:1.0.35'
+    // Draws books and reads their text. Don't update it without opening a book on
+    // Android 7: from 1.0.33 it says it supports that, but won't load there.
+    implementation 'io.legere:pdfiumandroid:1.0.32'
+
+    testImplementation 'junit:junit:4.13.2'
+    // Android's own JSON classes are empty stubs in unit tests.
+    testImplementation 'org.json:json:20240303'
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

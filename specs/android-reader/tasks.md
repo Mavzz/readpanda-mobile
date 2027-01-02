@@ -23,9 +23,10 @@ done and `yarn lint:check` and `yarn jest` pass (and, from task 4,
   - needs `android/app/google-services.json` from the Firebase console
   - remove `react-native-pdf`; add PDFium; register a bare `RNPdfViewer`; email
     sign-in reaches Home
-- [ ] 5. `PassageText.kt` and `Anchors.kt` with unit tests from task 2's passages (R1.2, R1.3, R4.5, R5.1, R5.2)
+- [x] 5. `PassageText.kt` and `Anchors.kt` with unit tests from task 2's passages (R1.2, R1.3, R4.5, R5.1, R5.2)
   - also check that picture positions can be read (R8.2) and note the method
 - [ ] 6. Prove it on Android (R1.6, R1.7) — iPhone and Android device
+  - add `reader_pdfium.cpp` for line boxes (see `design.md`)
   - a rough page view: draws one page and its marks, long-press sends a comment
   - iPhone → Android and Android → iPhone, on the hardest passages from task 2
   - **stop here and review `spike.md` together before Part 2**
@@ -113,3 +114,6 @@ A partial or waived one stays unticked with the reason. -->
 - Task 4: PDFium is `pdfiumandroid` 1.0.35, not 2.0.3, which needs a newer Kotlin and Android SDK than React Native 0.84 uses. It also hands over the page pointer that picture positions need (R8.2).
 - Task 4: the icon font wasn't packaged on Android, so every icon was an empty box; `build.gradle` now adds it.
 - Task 4 was checked on an Android 7 emulator against a local API: start, email sign-in, Home, coming back after Android kills the app. Still to check on a phone: Google sign-in and push.
+- Task 5: PDFium is now `pdfiumandroid` 1.0.32. From 1.0.33 it needs `strtof_l`, which Android 7 doesn't have, so it never loads there (R9.1).
+- Task 5: picture positions can be read (R8.2), including pictures inside forms and on turned or cropped pages. The same C++ file has to supply line boxes too; `design.md` has the method. The trial code wasn't kept.
+- Task 5: the unit tests use the passages with 12 words either side, not whole pages, as the repo is public. They also passed once on the whole pages.
