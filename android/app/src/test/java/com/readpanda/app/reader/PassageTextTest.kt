@@ -64,6 +64,17 @@ class PassageTextTest {
     assertEquals(listOf("sta\uFB00"), found("staff", "the sta\uFB00 left"))
   }
 
+  // Android's own word rules also keep "I’ve" whole and split at a dash. Java's here don't.
+  @Test
+  fun `picks whole words, and marks on their own`() {
+    val page = "I saw him. A fire\uFFFElight burned"
+    fun at(text: String) = page.substring(PassageText.wordAt(page.indexOf(text), page))
+    assertEquals("him", at("im"))
+    assertEquals(".", at("."))
+    assertEquals("fire\uFFFElight", at("light"))
+    assertEquals("burned", at("burned"))
+  }
+
   @Test
   fun `finds every copy, and nothing for nothing`() {
     assertEquals(3, PassageText.find("the", "The cat, the dog, the hat").size)

@@ -1,5 +1,6 @@
 package com.readpanda.app.reader
 
+import java.text.BreakIterator
 import java.text.Normalizer
 
 /**
@@ -33,6 +34,15 @@ object PassageText {
         .takeWhile { it >= 0 }
         .map { at -> page.range(at, at + wanted.length - 1) }
         .toList()
+  }
+
+  /** The word, or the mark such as a quote, at [place] in a page's text. */
+  fun wordAt(place: Int, page: String): IntRange {
+    val words = BreakIterator.getWordInstance()
+    // A word broken over two lines is still one word.
+    words.setText(page.replace(LINE_END_HYPHEN, 'x'))
+    val end = words.following(place)
+    return words.previous() until end
   }
 
   /** Text reduced to what [find] compares, remembering where each letter came from. */

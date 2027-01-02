@@ -28,6 +28,12 @@ import WidgetOpenMorph from '../widget/WidgetOpenMorph';
 // native side has no business knowing: which room this book is being read in,
 // where the reader got to, and the comments store behind it all.
 
+// Android's reader is still being built (specs/android-reader). Until then a
+// development build gets a rough one, to check passages against an iPhone.
+const Reader = Platform.OS === 'android' && __DEV__
+  ? require('../components/TrialReader').default
+  : PdfViewer;
+
 // The room a book was last commented in. A book can sit in more than one room;
 // the reader picks once and the choice sticks, rather than being asked on every
 // selection.
@@ -398,7 +404,7 @@ const ManuscriptScreen = ({ route, navigation }) => {
 
   // The reader is native and iOS-only, so Android gets the message — and,
   // since the chrome is native too, its own way back out.
-  if (Platform.OS !== 'ios') {
+  if (Platform.OS !== 'ios' && !__DEV__) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         <TouchableOpacity
@@ -417,7 +423,7 @@ const ManuscriptScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      <PdfViewer
+      <Reader
         style={styles.reader}
         pdfUrl={book.manuscript_url}
         bookTitle={book.title}

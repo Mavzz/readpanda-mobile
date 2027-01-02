@@ -90,6 +90,11 @@ android {
             appAuthRedirectScheme: 'com.googleusercontent.apps.439290157125-49ieeb2p2hcrbv0vdaq4qfqchg9i9v8i'
         ]
     }
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+        }
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
