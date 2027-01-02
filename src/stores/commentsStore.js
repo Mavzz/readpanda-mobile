@@ -159,6 +159,18 @@ const failureOf = (error) => (
   statusOfError(error) === 400 && bodyOfError(error).code === 'blocked_words' ? 'blocked_words' : true
 );
 
+// iPhone and Android read the same words slightly differently, so a comment on
+// a passage the other phone started looks like a new thread until the server
+// says it's the same one. Then it moves into that thread.
+const joinSameKey = (threads) => {
+  const byKey = new Map();
+  threads.forEach((t) => {
+    const first = byKey.get(t.anchorKey);
+    byKey.set(t.anchorKey, first ? { ...first, comments: [...first.comments, ...t.comments] } : t);
+  });
+  return byKey.size === threads.length ? threads : [...byKey.values()];
+};
+
 // The server's row in place of the one written on the phone: the comment,
 // its thread's anchor key (the server owns it, so a thread the client
 // invented adopts the real one) and its replies' parent id.
@@ -177,7 +189,7 @@ const withSaved = (state, bookId, clientId, response) => {
         : { ...c, replies: (c.replies || []).map((r) => (r.clientId === clientId ? saved : r)) }
     )),
   }));
-  return { byBook: { ...state.byBook, [bookId]: { ...entry, threads } } };
+  return { byBook: { ...state.byBook, [bookId]: { ...entry, threads: joinSameKey(threads) } } };
 };
 
 // Set flags on the comment or reply minted with `clientId`.

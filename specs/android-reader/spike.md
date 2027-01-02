@@ -1,7 +1,8 @@
 # Android reader: Spike results
 
-Status: Part 1 in progress. Desktop comparison done (task 2); Android itself not
-tested yet (task 6).
+Status: Part 1 in progress. Desktop comparison done (task 2). The rough reader
+passes on an Android 7 emulator; a real iPhone and Android phone are still to do
+(task 6).
 
 ## Result
 **The server has to change (R1.5).** Marks land on the right words both ways, but
@@ -21,6 +22,17 @@ Middlemarch, The Dunwich Horror, Carmen), run on a Mac with
 | Same thread, after `clean()` and the new server rule (R1.3) | 240 / 240 |
 
 R1.2 and R1.3 pass on the desktop; task 6 repeats them on Android.
+
+## On Android (task 6)
+The 48 passages from The Dunwich Horror, on an Android 7 emulator with the rough
+reader and a local API running the new server rule. The iPhone side is what PDFKit
+gave on the Mac, posted as comments, not a real iPhone.
+
+| | Passages |
+|---|---|
+| iPhone's mark covers the right words, full line height (R1.2) | 48 / 48 |
+| Dragging over the same words gives the same text | 48 / 48 |
+| Android comment joins the iPhone's thread (R1.3) | 3 / 3 tried |
 
 ## What differs
 1. **Line-end hyphens.** PDFium gives `fire`, `U+FFFE`, `light`; PDFKit gives

@@ -117,3 +117,6 @@ A partial or waived one stays unticked with the reason. -->
 - Task 5: PDFium is now `pdfiumandroid` 1.0.32. From 1.0.33 it needs `strtof_l`, which Android 7 doesn't have, so it never loads there (R9.1).
 - Task 5: picture positions can be read (R8.2), including pictures inside forms and on turned or cropped pages. The same C++ file has to supply line boxes too; `design.md` has the method. The trial code wasn't kept.
 - Task 5: the unit tests use the passages with 12 words either side, not whole pages, as the repo is public. They also passed once on the whole pages.
+- Task 6: the rough reader (`src/components/TrialReader.js`) is only in development builds. Release builds keep the "only supported on iOS" message until task 10.
+- Task 6: `commentsStore` now moves a new comment into the thread the server puts it in. It matched threads by exact text, which differs between the phones, so the comment sat in a second thread until the book was reopened. iPhone needs this too, in its next build.
+- Task 6: still open until a real iPhone and Android phone have been tried both ways.

@@ -78,7 +78,7 @@ the library's page pointers (`pagePtr`). Tried out in task 5:
 | `…/reader/ReaderPageView.kt` | new: scroll and page modes, zoom, themes, marks, dots, touch |
 | `…/reader/ReaderSelection.kt` | new: long press, handles, floating menu |
 | `…/reader/ReaderViewManager.kt`, `ReaderPackage.kt` | new: registers `RNPdfViewer` |
-| `android/app/src/main/cpp/reader_pdfium.cpp`, `CMakeLists.txt` | new: line boxes and picture positions |
+| `android/app/src/main/cpp/reader/reader_pdfium.cpp`, `cpp/CMakeLists.txt` | new: line boxes and picture positions. Not beside `CMakeLists.txt`: a `.cpp` there replaces React Native's startup code |
 | `android/app/src/test/…` | new: unit tests for text, anchors and cache pruning |
 | `android/app/src/main/java/…/MainApplication.kt`, `MainActivity.kt` | modified: register the package; what react-native-screens needs at start |
 | `android/app/build.gradle` | modified: PDFium, native build, JUnit |
