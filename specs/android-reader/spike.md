@@ -18,9 +18,9 @@ Middlemarch, The Dunwich Horror, Carmen), run on a Mac with
 | Android's passage found on iPhone (R1.2) | 240 / 240 |
 | Same thread, text as PDFium gives it | 137 / 240 |
 | Same thread, after `clean()` in the app | 162 / 240 |
-| Same thread, after `clean()` and the new server rule (R1.3) | 239 / 240 |
+| Same thread, after `clean()` and the new server rule (R1.3) | 240 / 240 |
 
-R1.2 passes. R1.3 is one passage short: see "Open".
+R1.2 and R1.3 pass on the desktop; task 6 repeats them on Android.
 
 ## What differs
 1. **Line-end hyphens.** PDFium gives `fire`, `U+FFFE`, `light`; PDFKit gives
@@ -34,7 +34,9 @@ R1.2 passes. R1.3 is one passage short: see "Open".
    always split or never.
 3. **A lost letter.** On two pages of The Dunwich Horror PDFium drops an f from a
    double f: `Chif res` for `Chiffres`. Four places in 154 pages, one of them in
-   a compared passage.
+   a compared passage. The file is fine: both f's are in it. Georgia's italic f
+   is drawn wider than the space it takes up, so two in a row overlap, and
+   PDFium drops the second.
 
 ## Why not in the app alone
 The second difference depends on the font's spacing, not the text. Android would
@@ -48,20 +50,19 @@ look for the exact text first, and now find it for 154 of the 240 passages, up f
 12. The rest use the saved position, which was right every time.
 
 **Server, `anchorKey()`:** lowercase, then drop all whitespace, and every hyphen:
-`-`, `U+00AD`, `U+2010`, `U+2011`, `U+FFFE`. En and em dashes stay. If nothing is
+`-`, `U+00AD`, `U+2010`, `U+2011`, `U+FFFE`. Count a run of f's as one. En and
+em dashes stay. If nothing is
 left (a passage that is only a hyphen), use today's rule, so it can't turn into the
 page's own thread.
 
 **Does it merge different passages?** Over 1.66 million selections of up to 40
-words on the same pages, 15 pairs of differently worded passages elsewhere on a page
-came to share a key. Eleven differ only by a hyphen or by spacing round punctuation.
-Four are different words: a way / away, up on / upon, of ten / often, a long / along.
+words on the same pages, 97 pairs of differently worded passages elsewhere on a page
+came to share a key. 82 are "of" and "off", and eleven differ only by a hyphen or by
+spacing round punctuation. Four are other words: a way / away, up on / upon,
+of ten / often, a long / along. None is longer than two words.
 It takes two readers each commenting on just those words, on the same page. That's
 rare, and the worst outcome is two short comments in one thread.
 
 ## Open
-- **The lost letter.** Unfixed, a passage containing one starts its own thread on
-  Android; it is still drawn in the right place. It needs the book's PDF to
-  see why PDFium drops it. Until it's fixed or accepted, R1.3 isn't met.
 - The Android library bundles its own build of PDFium. Task 5 checks it against
   these same passages.

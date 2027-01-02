@@ -30,7 +30,7 @@ Android with a real iPhone comment.
   character positions. This only decides where to draw, so it can be forgiving.
 
 The spike showed `clean()` isn't enough (`spike.md`), so `anchorKey()` gets a
-looser rule, ignoring spaces and hyphens, and a script recalculates stored keys from `page` and `anchor_text` (R1.5). Threads
+looser rule, ignoring spaces, hyphens and doubled f's, and a script recalculates stored keys from `page` and `anchor_text` (R1.5). Threads
 that then share a key merge, which is intended. The new rule must not merge
 different passages, so the script lists every merge before writing anything.
 
@@ -41,7 +41,7 @@ every scroll tick; the Kotlin view reports only when the page really changes. It
 means `DS` tokens and `CommentThreadSheet` (already used on Home and in rooms)
 are used as they are, instead of porting about 1,300 lines of Swift.
 
-**PDFium** comes from `io.legere:pdfiumandroid` 2.0.3 (Apache 2.0, API 24+, built
+**PDFium** comes from `io.legere:pdfiumandroid` 1.0.35 (Apache 2.0, API 24+, built
 for 16 KB pages). It gives rendering, characters, character boxes, crop box and
 outline. It has no screen of its own, so scrolling, zoom and selection are ours.
 `react-native-pdf` is removed: nothing imports it, and it pulls in version 1.0.24

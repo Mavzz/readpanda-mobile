@@ -12,6 +12,7 @@ can't fix, and the server rule that does, is in specs/android-reader/spike.md.
 import difflib
 import hashlib
 import json
+import re
 import sys
 import unicodedata
 from collections import Counter
@@ -34,6 +35,9 @@ def loose(text):
         if char.isspace() or char in IGNORED:
             continue
         for part in unicodedata.normalize("NFKC", char).lower():
+            # PDFium drops an f beside another in fonts where f overhangs.
+            if part == "f" and out and out[-1] == "f":
+                continue
             out.append(part)
             places.append(i)
     return "".join(out), places
@@ -52,8 +56,10 @@ def anchor_key(page, text):
 
 
 def proposed_key(page, text):
-    """The server rule proposed in spike.md: spaces and hyphens don't count."""
+    """The server rule proposed in spike.md: spaces and hyphens don't count,
+    nor how many f's are in a row."""
     normal = "".join(c for c in text.lower() if not c.isspace() and c not in IGNORED)
+    normal = re.sub("f+", "f", normal)
     if not normal:
         return anchor_key(page, text)
     return hashlib.sha256(f"{page}:{normal}".encode()).hexdigest()[:32]

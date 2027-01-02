@@ -121,11 +121,19 @@ dependencies {
     implementation 'com.google.android.gms:play-services-auth:21.3.0' // Use the latest version
     implementation 'com.google.android.gms:play-services-auth-api-phone:18.2.0' // Use the latest version
 
+    // Draws books and reads their text. Stays on 1.0 for now: 2.0 needs a newer
+    // Kotlin than React Native 0.84 uses.
+    implementation 'io.legere:pdfiumandroid:1.0.35'
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {
         implementation jscFlavor
     }
 }
+
+// The app's icons. Without their font packaged, Android draws an empty box.
+project.ext.vectoricons = [iconFontNames: ['Ionicons.ttf']]
+apply from: file('../../node_modules/react-native-vector-icons/fonts.gradle')
 
 apply plugin: 'com.google.gms.google-services'

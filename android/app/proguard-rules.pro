@@ -9,8 +9,9 @@
 
 # Add any project specific keep options here:
 
-# react-native-pdf renders through PdfiumAndroid, which is reached via JNI.
--keep class com.shockwave.** { *; }
+# The reader draws books through PDFium, whose native code looks these classes
+# up by name.
+-keep class io.legere.pdfiumandroid.** { *; }
 
 # Credential Manager loads its Play Services provider reflectively
 # (Google sign-in via androidx.credentials + googleid).

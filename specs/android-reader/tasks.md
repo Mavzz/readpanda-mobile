@@ -19,7 +19,7 @@ done and `yarn lint:check` and `yarn jest` pass (and, from task 4,
   - `readpanda` repo: `anchorKey()`, tests, a migration that lists merges first
   - written and tested; still to do: deploy, then `cmd/rekey-comments` on a copy
     of the database, then on the real one
-- [ ] 4. Get the Android app building and starting (R9.1) — device
+- [x] 4. Get the Android app building and starting (R9.1) — device
   - needs `android/app/google-services.json` from the Firebase console
   - remove `react-native-pdf`; add PDFium; register a bare `RNPdfViewer`; email
     sign-in reaches Home
@@ -108,5 +108,8 @@ A partial or waived one stays unticked with the reason. -->
 ## Notes
 <!-- One line per change from design.md: "Task 3: used X instead of Y because …" -->
 - Task 1: added `run.sh`, which runs all three scripts in order. PDFium picks the passages and PDFKit selects between the same two points on the page, since the engines may not agree on what a word is. The PDFKit dump also saves each page's text and word positions, so the cleanup rules can be worked out from one Mac run. The Swift script hasn't been compiled or run yet; that happens in task 2.
-- Task 2: the server does need to change. PDFKit adds line breaks inside words and before closing quotes where the font is tightly spaced, which Android can't predict from the text. With `clean()` and the new server rule 239 of 240 passages share a key; the last is a letter PDFium drops (`spike.md`, Open).
-- Task 3: the rule moved to its own package, `internal/anchor`, and the migration is a Go command (`cmd/rekey-comments`, lists by default, `-apply` saves) instead of SQL, so stored and new keys come from the same function. The Go rule gives the spike's 239 of 240.
+- Task 2: the server does need to change. PDFKit adds line breaks inside words and before closing quotes where the font is tightly spaced, which Android can't predict from the text. With `clean()` and the new server rule 239 of 240 passages share a key; the last is a letter PDFium drops, handled in task 3.
+- Task 3: the rule moved to its own package, `internal/anchor`, and the migration is a Go command (`cmd/rekey-comments`, lists by default, `-apply` saves) instead of SQL, so stored and new keys come from the same function. A second f in a row is ignored too, which closes the spike's last passage: 240 of 240.
+- Task 4: PDFium is `pdfiumandroid` 1.0.35, not 2.0.3, which needs a newer Kotlin and Android SDK than React Native 0.84 uses. It also hands over the page pointer that picture positions need (R8.2).
+- Task 4: the icon font wasn't packaged on Android, so every icon was an empty box; `build.gradle` now adds it.
+- Task 4 was checked on an Android 7 emulator against a local API: start, email sign-in, Home, coming back after Android kills the app. Still to check on a phone: Google sign-in and push.
